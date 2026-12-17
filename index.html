@@ -4,9 +4,24 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Тема за годинником комп'ютера: 07:00–19:00 світла, інакше темна
+      ;(function () {
+        function apply() {
+          var h = new Date().getHours()
+          var theme = h >= 7 && h < 19 ? 'light' : 'dark'
+          if (document.documentElement.dataset.theme !== theme) {
+            document.documentElement.dataset.theme = theme
+          }
+        }
+        apply()
+        setInterval(apply, 60000)
+      })()
+    </script>
     <title>ndc_project</title>
   </head>
-  <body style="background-color: #111827; margin: 0">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

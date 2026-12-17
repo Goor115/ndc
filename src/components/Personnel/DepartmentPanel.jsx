@@ -1,3 +1,5 @@
+import Icon from '../Icon'
+
 const DEPARTMENTS = [
   { key: 'ou', label: 'ОУ' },
   { key: 'vyyizd', label: 'Виїзд' },
@@ -112,7 +114,7 @@ function DepartmentPanel({
                       onClick={() => removePersonFromDept(dept.key, person.id)}
                       className="text-gray-400 hover:text-red-300 text-xs"
                     >
-                      ✕
+                      <Icon name="x" />
                     </button>
                   )}
                   {index < people.length - 1 && (

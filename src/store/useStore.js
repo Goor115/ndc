@@ -26,7 +26,21 @@ const load = (key, fallback) => {
 
 // Зберегти в localStorage
 const save = (key, data) => {
-  localStorage.setItem(key, JSON.stringify(data))
+  try {
+    localStorage.setItem(key, JSON.stringify(data))
+  } catch (e) {
+    console.error(`Не вдалося зберегти "${key}"`, e)
+  }
+}
+
+// Статуси, за яких людина не може їхати у виїзд
+const UNAVAILABLE_STATUSES = ['sick', 'vidpustka', 'vyhidni']
+
+const addUnavailable = (busy, schedule) => {
+  const statuses = schedule.statuses || {}
+  UNAVAILABLE_STATUSES.forEach((key) => {
+    ;(statuses[key] || []).forEach((p) => busy.add(p.id))
+  })
 }
 
 export function useStore() {
@@ -50,7 +64,7 @@ export function useStore() {
     for (const [date, schedule] of Object.entries(loadedSchedules)) {
       migratedSchedules[date] = {
         ...schedule,
-        cards: schedule.cards.map((card) => ({
+        cards: (schedule.cards || []).map((card) => ({
           ...card,
           shift: card.shift === 'between' ? 'night' : card.shift,
         })),
@@ -87,6 +101,7 @@ export function useStore() {
       vehicle: '',
       crew: [],
       shift: '1',
+      equipment: false,
       timeFrom: '07:00',
       timeTo: '14:00',
     }
@@ -110,7 +125,7 @@ export function useStore() {
     const schedule = getSchedule(date)
     saveSchedule(date, {
       ...schedule,
-      cards: schedule.cards.map((c) =>
+      cards: (schedule.cards || []).map((c) =>
         c.id === cardId ? { ...c, ...updates } : c,
       ),
     })
@@ -128,10 +143,7 @@ export function useStore() {
     })
 
     // Хворі, відпустка, вихідні — не можуть їхати
-    const statuses = schedule.statuses || {}
-    ;(statuses['sick'] || []).forEach((p) => busy.add(p.id))
-    ;(statuses['vidpustka'] || []).forEach((p) => busy.add(p.id))
-    ;(statuses['vyhidni'] || []).forEach((p) => busy.add(p.id))
+    addUnavailable(busy, schedule)
 
     return busy
   }
@@ -166,10 +178,7 @@ export function useStore() {
     })
 
     // Хворі, відпустка, вихідні — не можуть їхати
-    const statuses = schedule.statuses || {}
-    ;(statuses['sick'] || []).forEach((p) => busy.add(p.id))
-    ;(statuses['vidpustka'] || []).forEach((p) => busy.add(p.id))
-    ;(statuses['vyhidni'] || []).forEach((p) => busy.add(p.id))
+    addUnavailable(busy, schedule)
 
     return busy
   }

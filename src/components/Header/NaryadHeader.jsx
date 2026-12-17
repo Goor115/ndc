@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import dayjs from 'dayjs'
+import Icon from '../Icon'
 
 function NaryadHeader({ date, schedule, onUpdate, isAdmin }) {
   const [isOpen, setIsOpen] = useState(false)
@@ -25,7 +26,15 @@ function NaryadHeader({ date, schedule, onUpdate, isAdmin }) {
             onClick={() => setIsOpen(!isOpen)}
             className="text-gray-400 hover:text-gray-200 text-sm"
           >
-            {isOpen ? '▲ Згорнути' : '▼ Шапка наряду'}
+            {isOpen ? (
+              <>
+                <Icon name="chevronUp" /> Згорнути
+              </>
+            ) : (
+              <>
+                <Icon name="chevronDown" /> Шапка наряду
+              </>
+            )}
           </button>
         )}
       </div>

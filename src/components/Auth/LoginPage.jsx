@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Icon from '../Icon'
 
 function LoginPage({ onLogin }) {
   const [login, setLogin] = useState('')
@@ -22,7 +23,9 @@ function LoginPage({ onLogin }) {
       <div className="bg-gray-800 rounded-xl border border-gray-700 p-8 w-96">
         {/* Заголовок */}
         <div className="text-center mb-8">
-          <h1 className="text-2xl font-bold text-blue-400">📋 Наряд робіт</h1>
+          <h1 className="text-2xl font-bold text-blue-400">
+            <Icon name="clipboard" /> Наряд робіт
+          </h1>
           <p className="text-gray-400 text-sm mt-1">Введіть дані для входу</p>
         </div>
 

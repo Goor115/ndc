@@ -1,3 +1,5 @@
+import Icon from '../Icon'
+
 function DayStats({ schedule, personnel }) {
   const statuses = schedule.statuses || {}
 
@@ -40,17 +42,17 @@ function DayStats({ schedule, personnel }) {
   return (
     <div className="flex items-center gap-3">
       <div className="flex items-center gap-1 bg-yellow-900 px-2 py-1 rounded text-xs">
-        <span>🌴</span>
+        <Icon name="sun" className="text-yellow-300" />
         <span className="text-yellow-300 font-semibold">{onVacation}</span>
         <span className="text-yellow-500">відпустка</span>
       </div>
       <div className="flex items-center gap-1 bg-red-900 px-2 py-1 rounded text-xs">
-        <span>🏥</span>
+        <Icon name="medical" className="text-red-300" />
         <span className="text-red-300 font-semibold">{onSick}</span>
         <span className="text-red-500">хворих</span>
       </div>
       <div className="flex items-center gap-1 bg-green-900 px-2 py-1 rounded text-xs">
-        <span>🚗</span>
+        <Icon name="car" className="text-green-300" />
         <span className="text-green-300 font-semibold">{inCrews}</span>
         <span className="text-green-500">з</span>
         <span className="text-green-300 font-semibold">{total}</span>

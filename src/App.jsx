@@ -8,6 +8,7 @@ import NaryadHeader from './components/Header/NaryadHeader'
 import { useAuth } from './store/useAuth'
 import LoginPage from './components/Auth/LoginPage'
 import DayStats from './components/Stats/DayStats'
+import Icon from './components/Icon'
 
 function App() {
   const [selectedDate, setSelectedDate] = useState(dayjs().format('YYYY-MM-DD'))
@@ -50,7 +51,7 @@ function App() {
       <header className="bg-gray-800 border-b border-gray-700 px-6 py-3 flex items-center justify-between sticky top-0 z-50">
         <div className="flex items-center gap-4">
           <h1 className="text-xl font-bold text-blue-400 whitespace-nowrap">
-            📋 Наряд робіт
+            <Icon name="clipboard" /> Наряд робіт
           </h1>
           <DayStats schedule={schedule} personnel={personnel} />
         </div>
@@ -93,14 +94,16 @@ function App() {
       <main className="flex flex-col lg:flex-row gap-4 px-4 pb-4">
         <div className="w-full lg:w-2/3 min-w-0">
           <div className="flex items-center justify-between mb-3">
-            <h2 className="text-lg font-semibold text-gray-300">🚗 Виїзди</h2>
+            <h2 className="text-lg font-semibold text-gray-300">
+              <Icon name="car" /> Виїзди
+            </h2>
             {isAdmin && (
               <div className="flex gap-2">
                 <button
                   onClick={() => copyFromPreviousDay(selectedDate, 'cards')}
                   className="bg-gray-600 hover:bg-gray-500 text-white px-3 py-1 rounded text-sm"
                 >
-                  📋 Копіювати з попереднього дня
+                  <Icon name="copy" /> Копіювати з попереднього дня
                 </button>
                 <button
                   onClick={() => addCard(selectedDate)}
@@ -148,14 +151,14 @@ function App() {
         <div className="w-full lg:w-1/3 min-w-0 overflow-y-auto max-h-screen pb-4">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-lg font-semibold text-gray-300 text-center">
-              👥 Особовий склад
+              <Icon name="users" /> Особовий склад
             </h2>
             {isAdmin && (
               <button
                 onClick={() => copyFromPreviousDay(selectedDate, 'departments')}
                 className="bg-gray-600 hover:bg-gray-500 text-white px-2 py-1 rounded text-xs"
               >
-                📋 З попереднього дня
+                <Icon name="copy" /> З попереднього дня
               </button>
             )}
           </div>
