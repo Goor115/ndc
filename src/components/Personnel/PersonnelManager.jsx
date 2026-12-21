@@ -1,13 +1,19 @@
 import { useState } from 'react'
 import Icon from '../Icon'
+import { isDriverRole } from '../../utils/people'
+
+// Позивний авто: лише цифри, до 3 знаків
+const cleanCallsign = (v) => v.replace(/\D/g, '').slice(0, 3)
 
 function PersonnelManager({ personnel, onAdd, onRemove, onUpdate, isAdmin }) {
   const [isOpen, setIsOpen] = useState(false)
   const [newName, setNewName] = useState('')
   const [newRole, setNewRole] = useState('crew')
+  const [newCallsign, setNewCallsign] = useState('')
   const [editId, setEditId] = useState(null)
   const [editName, setEditName] = useState('')
   const [editRole, setEditRole] = useState('crew')
+  const [editCallsign, setEditCallsign] = useState('')
 
   const handleAdd = () => {
     if (!newName.trim()) return
@@ -15,20 +21,31 @@ function PersonnelManager({ personnel, onAdd, onRemove, onUpdate, isAdmin }) {
       id: Date.now(),
       name: newName.trim(),
       role: newRole,
+      ...(isDriverRole(newRole) && newCallsign ? { callsign: newCallsign } : {}),
     })
     setNewName('')
     setNewRole('crew')
+    setNewCallsign('')
   }
 
   const handleEdit = (person) => {
     setEditId(person.id)
     setEditName(person.name)
     setEditRole(person.role)
+    setEditCallsign(person.callsign || '')
   }
 
   const handleSaveEdit = (person) => {
     if (!editName.trim()) return
-    onUpdate({ ...person, name: editName.trim(), role: editRole })
+    const { callsign: _old, ...rest } = person
+    onUpdate({
+      ...rest,
+      name: editName.trim(),
+      role: editRole,
+      ...(isDriverRole(editRole) && editCallsign
+        ? { callsign: editCallsign }
+        : {}),
+    })
     setEditId(null)
   }
 
@@ -80,6 +97,17 @@ function PersonnelManager({ personnel, onAdd, onRemove, onUpdate, isAdmin }) {
             <option value="local">Місцевий</option>
             <option value="local_driver">Місцевий водій</option>
           </select>
+          {isDriverRole(newRole) && (
+            <input
+              type="text"
+              inputMode="numeric"
+              placeholder="Позивний"
+              aria-label="Позивний авто"
+              value={newCallsign}
+              onChange={(e) => setNewCallsign(cleanCallsign(e.target.value))}
+              className="bg-gray-700 text-white px-2 py-1 rounded text-xs border border-gray-600 w-20 outline-none focus:border-blue-500"
+            />
+          )}
           <button
             onClick={handleAdd}
             className="bg-blue-600 hover:bg-blue-500 text-white px-3 py-1 rounded text-xs"
@@ -116,6 +144,19 @@ function PersonnelManager({ personnel, onAdd, onRemove, onUpdate, isAdmin }) {
                   <option value="local">Місцевий</option>
                   <option value="local_driver">Місцевий водій</option>
                 </select>
+                {isDriverRole(editRole) && (
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    placeholder="Позивний"
+                    aria-label="Позивний авто"
+                    value={editCallsign}
+                    onChange={(e) =>
+                      setEditCallsign(cleanCallsign(e.target.value))
+                    }
+                    className="bg-gray-600 text-white px-2 py-0.5 rounded text-xs w-16 outline-none"
+                  />
+                )}
                 <button
                   onClick={() => handleSaveEdit(person)}
                   className="text-green-400 hover:text-green-300 text-xs"
@@ -134,6 +175,11 @@ function PersonnelManager({ personnel, onAdd, onRemove, onUpdate, isAdmin }) {
                 <span className="text-xs text-gray-200 flex-1">
                   {person.name}
                 </span>
+                {person.callsign && (
+                  <span className="text-[11px] font-bold tabular-nums px-1 rounded bg-gray-600 text-gray-200">
+                    {person.callsign}
+                  </span>
+                )}
                 <span className="text-xs px-1 rounded bg-gray-600 text-gray-200">
                   {person.role === 'crew' && <Icon name="user" />}
                   {person.role === 'crew_driver' && <Icon name="car" />}

@@ -1,15 +1,16 @@
 import { useState, useEffect } from 'react'
 import dayjs from 'dayjs'
+import { getCardDrivers } from '../utils/people'
 
 // Початкові дані — список людей
 const initialPersonnel = [
-  { id: 1, name: 'Іваненко Іван', role: 'crew_driver' },
+  { id: 1, name: 'Іваненко Іван', role: 'crew_driver', callsign: '101' },
   { id: 2, name: 'Петренко Петро', role: 'crew' },
   { id: 3, name: 'Сидоренко Сидір', role: 'crew' },
   { id: 4, name: 'Коваленко Олег', role: 'crew' },
-  { id: 5, name: 'Мельник Василь', role: 'crew_driver' },
-  { id: 6, name: 'Локальний Водій 1', role: 'local_driver' },
-  { id: 7, name: 'Локальний Водій 2', role: 'local_driver' },
+  { id: 5, name: 'Мельник Василь', role: 'crew_driver', callsign: '114' },
+  { id: 6, name: 'Локальний Водій 1', role: 'local_driver', callsign: '201' },
+  { id: 7, name: 'Локальний Водій 2', role: 'local_driver', callsign: '202' },
   { id: 8, name: 'Локальний Екіпаж 1', role: 'local' },
   { id: 9, name: 'Локальний Екіпаж 2', role: 'local' },
 ]
@@ -59,15 +60,21 @@ export function useStore() {
 
   const [schedules, setSchedules] = useState(() => {
     const loadedSchedules = load('schedules', {})
-    // Міграція: замінити 'between' на 'night'
+    // Міграція: замінити 'between' на 'night',
+    // одного водія (`driver`) перенести в список водіїв (`drivers`)
     const migratedSchedules = {}
     for (const [date, schedule] of Object.entries(loadedSchedules)) {
       migratedSchedules[date] = {
         ...schedule,
-        cards: (schedule.cards || []).map((card) => ({
-          ...card,
-          shift: card.shift === 'between' ? 'night' : card.shift,
-        })),
+        cards: (schedule.cards || []).map((card) => {
+          const { driver: _oldDriver, ...rest } = card
+          return {
+            ...rest,
+            drivers: getCardDrivers(card),
+            crew: card.crew || [],
+            shift: card.shift === 'between' ? 'night' : card.shift,
+          }
+        }),
       }
     }
     return migratedSchedules
@@ -97,8 +104,7 @@ export function useStore() {
     const newCard = {
       id: Date.now(),
       title: '',
-      driver: null,
-      vehicle: '',
+      drivers: [],
       crew: [],
       shift: '1',
       equipment: false,
@@ -138,8 +144,8 @@ export function useStore() {
 
     // Задіяні у виїздах
     schedule.cards.forEach((card) => {
-      if (card.driver) busy.add(card.driver.id)
-      card.crew.forEach((p) => busy.add(p.id))
+      getCardDrivers(card).forEach((p) => busy.add(p.id))
+      ;(card.crew || []).forEach((p) => busy.add(p.id))
     })
 
     // Хворі, відпустка, вихідні — не можуть їхати
@@ -172,8 +178,8 @@ export function useStore() {
     schedule.cards.forEach((card) => {
       if (card.id === cardId) return
       if (timeRangesOverlap(card.timeFrom, card.timeTo, timeFrom, timeTo)) {
-        if (card.driver) busy.add(card.driver.id)
-        card.crew.forEach((p) => busy.add(p.id))
+        getCardDrivers(card).forEach((p) => busy.add(p.id))
+        ;(card.crew || []).forEach((p) => busy.add(p.id))
       }
     })
 

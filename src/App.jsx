@@ -122,7 +122,7 @@ function App() {
               Натисни "Додати виїзд" щоб створити картку.
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {schedule.cards.map((card) => {
                 const cardBusyPersonnel = getBusyPersonnelForTime(
                   selectedDate,

@@ -1,4 +1,5 @@
 import Icon from '../Icon'
+import { getCardDrivers } from '../../utils/people'
 
 function DayStats({ schedule, personnel }) {
   const statuses = schedule.statuses || {}
@@ -28,11 +29,9 @@ function DayStats({ schedule, personnel }) {
 
   const engagedIds = new Set()
   schedule.cards?.forEach((card) => {
-    if (
-      card.driver?.id &&
-      (card.driver.role === 'crew' || card.driver.role === 'crew_driver')
-    )
-      engagedIds.add(card.driver.id)
+    getCardDrivers(card).forEach((d) => {
+      if (d.role === 'crew' || d.role === 'crew_driver') engagedIds.add(d.id)
+    })
     card.crew?.forEach((p) => {
       if (p.role === 'crew' || p.role === 'crew_driver') engagedIds.add(p.id)
     })
