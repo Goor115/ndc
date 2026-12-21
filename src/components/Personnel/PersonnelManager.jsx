@@ -1,6 +1,14 @@
 import { useState } from 'react'
 import Icon from '../Icon'
+import Select from '../Select'
 import { isDriverRole } from '../../utils/people'
+
+const ROLE_OPTIONS = [
+  { value: 'crew', label: 'Екіпаж' },
+  { value: 'crew_driver', label: 'Водій екіпажу' },
+  { value: 'local', label: 'Місцевий' },
+  { value: 'local_driver', label: 'Місцевий водій' },
+]
 
 // Позивний авто: лише цифри, до 3 знаків
 const cleanCallsign = (v) => v.replace(/\D/g, '').slice(0, 3)
@@ -87,16 +95,13 @@ function PersonnelManager({ personnel, onAdd, onRemove, onUpdate, isAdmin }) {
           className="bg-gray-700 text-white px-2 py-1 rounded text-xs border border-gray-600 w-full outline-none focus:border-blue-500"
         />
         <div className="flex gap-2">
-          <select
+          <Select
+            ariaLabel="Роль"
             value={newRole}
-            onChange={(e) => setNewRole(e.target.value)}
+            onChange={setNewRole}
+            options={ROLE_OPTIONS}
             className="bg-gray-700 text-white px-2 py-1 rounded text-xs border border-gray-600 flex-1"
-          >
-            <option value="crew">Екіпаж</option>
-            <option value="crew_driver">Водій екіпажу</option>
-            <option value="local">Місцевий</option>
-            <option value="local_driver">Місцевий водій</option>
-          </select>
+          />
           {isDriverRole(newRole) && (
             <input
               type="text"
@@ -134,16 +139,13 @@ function PersonnelManager({ personnel, onAdd, onRemove, onUpdate, isAdmin }) {
                   className="bg-gray-600 text-white px-2 py-0.5 rounded text-xs flex-1 outline-none"
                   autoFocus
                 />
-                <select
+                <Select
+                  ariaLabel="Роль"
                   value={editRole}
-                  onChange={(e) => setEditRole(e.target.value)}
+                  onChange={setEditRole}
+                  options={ROLE_OPTIONS}
                   className="bg-gray-600 text-white px-2 py-0.5 rounded text-xs"
-                >
-                  <option value="crew">Екіпаж</option>
-                  <option value="crew_driver">Водій екіпажу</option>
-                  <option value="local">Місцевий</option>
-                  <option value="local_driver">Місцевий водій</option>
-                </select>
+                />
                 {isDriverRole(editRole) && (
                   <input
                     type="text"

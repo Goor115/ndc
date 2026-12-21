@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Icon from '../Icon'
+import Select from '../Select'
 import {
   isDriverRole,
   shortName,
@@ -97,25 +98,20 @@ function PeopleRow({
         )}
 
         {isAdmin && options.length > 0 && (
-          <select
-            aria-label={addLabel}
-            value=""
-            onChange={(e) => {
-              const id = Number(e.target.value)
+          <Select
+            ariaLabel={addLabel}
+            placeholder={addLabel}
+            showValue={false}
+            onChange={(id) => {
               const person = options.find((p) => p.id === id)
               if (person) onAdd(person)
             }}
+            options={options.map((p) => ({
+              value: p.id,
+              label: p.callsign ? `${p.name} · ${p.callsign}` : p.name,
+            }))}
             className="h-6 px-2 rounded-full border border-dashed border-gray-500 bg-transparent text-xs text-blue-400"
-          >
-            <option value="" disabled>
-              {addLabel}
-            </option>
-            {options.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.callsign ? `${p.name} · ${p.callsign}` : p.name}
-              </option>
-            ))}
-          </select>
+          />
         )}
       </div>
     </div>
@@ -183,17 +179,13 @@ function MissionCard({
       {/* Зміна і час */}
       {isAdmin ? (
         <div className="flex gap-2 items-center text-xs text-gray-400">
-          <select
+          <Select
+            ariaLabel="Зміна"
             value={card.shift}
-            onChange={(e) => handleShiftChange(e.target.value)}
+            onChange={handleShiftChange}
+            options={shifts}
             className="bg-gray-700 text-white px-2 py-0.5 rounded text-xs border border-gray-600"
-          >
-            {shifts.map((s) => (
-              <option key={s.value} value={s.value}>
-                {s.label}
-              </option>
-            ))}
-          </select>
+          />
           <input
             type="time"
             aria-label="Час початку"

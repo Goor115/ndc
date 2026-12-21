@@ -1,4 +1,5 @@
 import Icon from '../Icon'
+import Select from '../Select'
 
 const DEPARTMENTS = [
   { key: 'ou', label: 'ОУ' },
@@ -80,26 +81,20 @@ function DepartmentPanel({
                 {dept.label}
               </span>
               {isAdmin && (
-                <select
-                  onChange={(e) => {
-                    const person = personnel.find(
-                      (p) => p.id === Number(e.target.value),
-                    )
+                <Select
+                  ariaLabel={`Додати у ${dept.label}`}
+                  placeholder="+ додати"
+                  showValue={false}
+                  onChange={(id) => {
+                    const person = personnel.find((p) => p.id === id)
                     if (person) addPersonToDept(dept.key, person)
-                    e.target.value = ''
                   }}
+                  options={availablePersonnel.map((p) => ({
+                    value: p.id,
+                    label: p.name,
+                  }))}
                   className="bg-gray-700 text-white px-1 py-0.5 rounded text-xs border border-gray-600"
-                  defaultValue=""
-                >
-                  <option value="" disabled>
-                    + додати
-                  </option>
-                  {availablePersonnel.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {p.name}
-                    </option>
-                  ))}
-                </select>
+                />
               )}
             </div>
             <div className="text-xs text-gray-200 flex flex-wrap gap-1 items-center">
