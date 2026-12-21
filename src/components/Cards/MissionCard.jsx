@@ -44,7 +44,6 @@ function PeopleRow({
   options,
   onAdd,
   addLabel,
-  emptyText,
 }) {
   const [open, setOpen] = useState(false)
   const shown = open ? people : people.slice(0, VISIBLE)
@@ -57,7 +56,7 @@ function PeopleRow({
 
   return (
     <div className="flex gap-2 items-start">
-      <span className="w-[72px] shrink-0 text-xs text-gray-400 pt-1">
+      <span className="w-[4.5rem] shrink-0 text-xs text-gray-400 pt-1">
         {label}
       </span>
       <div className="flex-1 flex flex-wrap items-center gap-1">
@@ -68,8 +67,8 @@ function PeopleRow({
             className={`inline-flex items-center h-6 rounded-full bg-gray-700 text-xs whitespace-nowrap ${toneClass} ${isAdmin ? 'pl-2.5 pr-0.5' : 'px-2.5'}`}
           >
             {shortName(p.name)}
-            {p.callsign && (
-              <span className="ml-1.5 px-1 rounded-md bg-gray-800 text-gray-200 text-[11px] font-bold tabular-nums">
+            {p.callsign && tone === 'driver' && (
+              <span className="ml-1.5 px-1 rounded-md bg-gray-800 text-gray-200 text-[0.6875rem] font-bold tabular-nums">
                 {p.callsign}
               </span>
             )}
@@ -95,10 +94,6 @@ function PeopleRow({
           >
             {open ? 'згорнути' : `+${hidden}`}
           </button>
-        )}
-
-        {people.length === 0 && emptyText && (
-          <span className="text-xs text-yellow-500 pt-0.5">{emptyText}</span>
         )}
 
         {isAdmin && options.length > 0 && (
@@ -204,7 +199,7 @@ function MissionCard({
             aria-label="Час початку"
             value={card.timeFrom}
             onChange={(e) => onUpdate({ timeFrom: e.target.value })}
-            className="bg-gray-700 text-white px-1.5 py-0.5 rounded text-xs border border-gray-600 min-w-0 flex-1"
+            className="bg-gray-700 text-white px-1 py-0.5 rounded text-xs border border-gray-600 w-[3.25rem] shrink-0 tabular-nums [&::-webkit-calendar-picker-indicator]:hidden"
           />
           <span>–</span>
           <input
@@ -212,7 +207,7 @@ function MissionCard({
             aria-label="Час кінця"
             value={card.timeTo}
             onChange={(e) => onUpdate({ timeTo: e.target.value })}
-            className="bg-gray-700 text-white px-1.5 py-0.5 rounded text-xs border border-gray-600 min-w-0 flex-1"
+            className="bg-gray-700 text-white px-1 py-0.5 rounded text-xs border border-gray-600 w-[3.25rem] shrink-0 tabular-nums [&::-webkit-calendar-picker-indicator]:hidden"
           />
         </div>
       ) : (
@@ -225,7 +220,7 @@ function MissionCard({
       {/* Люди */}
       <div className="flex flex-col gap-1.5 border-t border-gray-700 pt-2">
         <div className="flex justify-between items-baseline">
-          <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">
+          <span className="text-[0.6875rem] font-semibold uppercase tracking-wide text-gray-400">
             Люди
           </span>
           <span className="text-xs text-gray-400">
@@ -239,7 +234,6 @@ function MissionCard({
           people={drivers.map(live)}
           tone="driver"
           isAdmin={isAdmin}
-          emptyText="немає водія"
           onRemove={(id) => setDrivers(drivers.filter((d) => d.id !== id))}
           options={free.filter((p) => isDriverRole(p.role))}
           onAdd={(person) => setDrivers([...drivers, person])}
@@ -262,7 +256,7 @@ function MissionCard({
 
       {/* Техніка */}
       <div className="flex justify-between items-center border-t border-gray-700 pt-2">
-        <span className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">
+        <span className="text-[0.6875rem] font-semibold uppercase tracking-wide text-gray-400">
           <Icon name="camera" /> Техніка
         </span>
         <button

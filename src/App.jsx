@@ -48,47 +48,50 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gray-900 text-white">
-      <header className="bg-gray-800 border-b border-gray-700 px-6 py-3 flex items-center justify-between sticky top-0 z-50">
-        <div className="flex items-center gap-4">
-          <h1 className="text-xl font-bold text-blue-400 whitespace-nowrap">
-            <Icon name="clipboard" /> Наряд робіт
-          </h1>
-          <DayStats schedule={schedule} personnel={personnel} />
-        </div>
-        <div className="flex items-center gap-4">
-          <input
-            type="date"
-            value={selectedDate}
-            onChange={(e) => setSelectedDate(e.target.value)}
-            className="bg-gray-700 text-white px-3 py-1 rounded border border-gray-600 ml-2"
-          />
-          <span className="text-gray-400 text-sm">
-            {dayjs().format('DD.MM.YYYY')}
-          </span>
-          <span className="text-gray-400 text-sm flex flex-col items-center">
-            <span>{currentUser.name}</span>
-          </span>
-          <button
-            onClick={() => {
-              logout()
-              window.location.reload()
-            }}
-            className="bg-gray-700 hover:bg-gray-600 text-gray-300 px-3 py-1 rounded text-sm"
-          >
-            Вийти
-          </button>
-        </div>
-      </header>
+      {/* Верхня шапка і шапка наряду разом липнуть до верху при прокрутці */}
+      <div className="sticky top-0 z-50 bg-gray-900">
+        <header className="bg-gray-800 border-b border-gray-700 px-6 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <h1 className="text-xl font-bold text-blue-400 whitespace-nowrap">
+              <Icon name="clipboard" /> Наряд робіт
+            </h1>
+            <DayStats schedule={schedule} personnel={personnel} />
+          </div>
+          <div className="flex items-center gap-4">
+            <input
+              type="date"
+              value={selectedDate}
+              onChange={(e) => setSelectedDate(e.target.value)}
+              className="bg-gray-700 text-white px-3 py-1 rounded border border-gray-600 ml-2"
+            />
+            <span className="text-gray-400 text-sm">
+              {dayjs().format('DD.MM.YYYY')}
+            </span>
+            <span className="text-gray-400 text-sm flex flex-col items-center">
+              <span>{currentUser.name}</span>
+            </span>
+            <button
+              onClick={() => {
+                logout()
+                window.location.reload()
+              }}
+              className="bg-gray-700 hover:bg-gray-600 text-gray-300 px-3 py-1 rounded text-sm"
+            >
+              Вийти
+            </button>
+          </div>
+        </header>
 
-      <div className="px-4 pt-4">
-        <NaryadHeader
-          date={selectedDate}
-          schedule={schedule}
-          isAdmin={isAdmin}
-          onUpdate={(updatedSchedule) =>
-            saveSchedule(selectedDate, updatedSchedule)
-          }
-        />
+        <div className="px-4 pt-4 max-h-[60vh] overflow-y-auto">
+          <NaryadHeader
+            date={selectedDate}
+            schedule={schedule}
+            isAdmin={isAdmin}
+            onUpdate={(updatedSchedule) =>
+              saveSchedule(selectedDate, updatedSchedule)
+            }
+          />
+        </div>
       </div>
 
       <main className="flex flex-col lg:flex-row gap-4 px-4 pb-4">
@@ -122,7 +125,7 @@ function App() {
               Натисни "Додати виїзд" щоб створити картку.
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="flex flex-wrap gap-3">
               {schedule.cards.map((card) => {
                 const cardBusyPersonnel = getBusyPersonnelForTime(
                   selectedDate,
@@ -131,17 +134,21 @@ function App() {
                   card.timeTo,
                 )
                 return (
-                  <MissionCard
+                  <div
                     key={card.id}
-                    card={card}
-                    personnel={personnel}
-                    busyPersonnel={cardBusyPersonnel}
-                    isAdmin={isAdmin}
-                    onUpdate={(updates) =>
-                      updateCard(selectedDate, card.id, updates)
-                    }
-                    onRemove={() => removeCard(selectedDate, card.id)}
-                  />
+                    className="flex flex-[0_1_22.5rem] min-w-[min(100%,18.75rem)] [&>*]:flex-1 [&>*]:min-w-0"
+                  >
+                    <MissionCard
+                      card={card}
+                      personnel={personnel}
+                      busyPersonnel={cardBusyPersonnel}
+                      isAdmin={isAdmin}
+                      onUpdate={(updates) =>
+                        updateCard(selectedDate, card.id, updates)
+                      }
+                      onRemove={() => removeCard(selectedDate, card.id)}
+                    />
+                  </div>
                 )
               })}
             </div>
@@ -158,7 +165,7 @@ function App() {
                 onClick={() => copyFromPreviousDay(selectedDate, 'departments')}
                 className="bg-gray-600 hover:bg-gray-500 text-white px-2 py-1 rounded text-xs"
               >
-                <Icon name="copy" /> З попереднього дня
+                <Icon name="copy" /> Копіювати з попереднього дня
               </button>
             )}
           </div>

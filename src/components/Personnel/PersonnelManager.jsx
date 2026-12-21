@@ -176,7 +176,7 @@ function PersonnelManager({ personnel, onAdd, onRemove, onUpdate, isAdmin }) {
                   {person.name}
                 </span>
                 {person.callsign && (
-                  <span className="text-[11px] font-bold tabular-nums px-1 rounded bg-gray-600 text-gray-200">
+                  <span className="text-[0.6875rem] font-bold tabular-nums px-1 rounded bg-gray-600 text-gray-200">
                     {person.callsign}
                   </span>
                 )}
